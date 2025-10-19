@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NavaBharat - AI Assistant</title>
+    <link rel="stylesheet" href="svcbot.css">
+    <link rel="stylesheet" src="none">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="logo-section">
+                <div class="logo">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiBmaWxsPSIjRkY2NzMzIi8+CjxyZWN0IHk9IjEwLjY2NjciIHdpZHRoPSIzMiIgaGVpZ2h0PSIxMC42NjY3IiBmaWxsPSJ3aGl0ZSIvPgo8cmVjdCB5PSIyMS4zMzMzIiB3aWR0aD0iMzIiIGhlaWdodD0iMTAuNjY2NyIgZmlsbD0iIzAwNjY0MSIvPgo8Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSI1IiBmaWxsPSJibHVlIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjEiLz4KPGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iMy41IiBmaWxsPSJibHVlIi8+CjxnIHN0cm9rZT0iYmx1ZSIgc3Ryb2tlLXdpZHRoPSIwLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CiAgPGxpbmUgeDE9IjE2IiB5MT0iMTIiIHgyPSIxNiIgeTI9IjIwIi8+CiAgPGxpbmUgeDE9IjEyIiB5MT0iMTYiIHgyPSIyMCIgeTI9IjE2Ii8+CiAgPGxpbmUgeDE9IjEzLjg1NjQiIHkxPSIxMy44NTY0IiB4Mj0iMTguMTQzNiIgeTI9IjE4LjE0MzYiLz4KICA8bGluZSB4MT0iMTguMTQzNiIgeTE9IjEzLjg1NjQiIHgyPSIxMy44NTY0IiB5Mj0iMTguMTQzNiIvPgo8L2c+Cjwvc3ZnPgo=" alt="Indian Flag" style="width: 24px; height: 24px;">
+                </div>
+                <h1 class="app-title">NavaBharat AI</h1>
+            </div>
+            <div class="header-actions">
+                <button class="new-chat-btn" id="newChatBtn">
+                    <i class="fas fa-plus"></i>
+                    <span>New Chat</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>Chat History</h2>
+                <button class="close-sidebar" id="closeSidebar">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="sidebar-content">
+                <div class="chat-list" id="chatList">
+                    <!-- Chat history will be populated here -->
+                </div>
+                <div class="sidebar-footer">
+                    <div class="user-profile">
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="user-info">
+                            <span class="user-name">Nitish Tammineni</span>
+                            <span class="user-status">Free</span>
+                        </div>
+                        <button class="upgrade-btn">
+                            <i class="fas fa-crown"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar-actions">
+                        <button class="clear-history-btn" id="clearHistoryBtn" title="Clear all chat history">
+                            <i class="fas fa-trash-alt"></i>
+                            <span>Clear History</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Chat Container -->
+        <div class="chat-container">
+            <!-- Welcome Section (shown when no messages) -->
+            <div class="welcome-section" id="welcomeSection">
+                <div class="welcome-content">
+                    <div class="welcome-icon">
+                        <i class="fas fa-comment-dots"></i>
+                    </div>
+                    <h2>How can I help you today?</h2>
+                    <div class="suggestions">
+                        <button class="suggestion-btn">Write an email</button>
+                        <button class="suggestion-btn">Explain quantum physics</button>
+                        <button class="suggestion-btn">Create a recipe</button>
+                        <button class="suggestion-btn">Plan a trip</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Messages -->
+            <div class="chat-messages" id="mainChatBox">
+                <!-- Messages will be inserted here -->
+            </div>
+
+            <!-- Typing Indicator -->
+            <div class="typing-indicator" id="typingIndicator">
+                <div class="typing-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+
+            <!-- Input Section -->
+            <div class="input-section">
+                <div class="input-container">
+                    <!-- Message Input -->
+                    <div class="input-wrapper">
+                        <div class="input-actions">
+                            <button class="action-btn" id="fileBtn" title="Attach file">
+                                <i class="fas fa-paperclip"></i>
+                            </button>
+                            <button class="action-btn" id="voiceBtn" title="Voice message">
+                                <i class="fas fa-microphone"></i>
+                            </button>
+                            <button class="action-btn" id="browseBtn" title="Browse content (Shift + *)">
+                                <i class="fas fa-search"></i>
+                            </button>
+                            <button class="action-btn" id="emojiBtn" title="Add emoji">
+                                <i class="fas fa-smile"></i>
+                            </button>
+                        </div>
+                        <textarea
+                            id="messageInput"
+                            class="message-input"
+                            placeholder="Message NavaBharat AI..."
+                            rows="1"
+                        ></textarea>
+                        <button id="sendButton" class="send-button">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+
+                    <!-- File Upload Area (shown when file button is clicked) -->
+                    <div class="file-upload-area" id="fileUploadArea" style="display: none;">
+                        <div class="upload-zone" id="uploadZone">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Drop files here or click to upload</p>
+                            <span class="upload-hint">Supports: Images, Documents, Videos (Max 10MB)</span>
+                        </div>
+                        <div class="file-preview" id="filePreview" style="display: none;">
+                            <div class="preview-header">
+                                <span class="file-name" id="previewFileName"></span>
+                                <button class="remove-file" id="removeFile">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                            <div class="preview-content" id="previewContent"></div>
+                        </div>
+                    </div>
+
+                    <!-- Tools Popup (shown when Shift + * is pressed) -->
+                    <div class="tools-popup" id="toolsPopup" style="display: none;">
+                        <div class="tools-header">
+                            <span>Available Tools</span>
+                            <button class="close-tools" id="closeTools">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="tools-grid">
+                            <!-- Core Tools -->
+                            <button class="tool-btn" id="toolFile" title="Attach file">
+                                <i class="fas fa-paperclip"></i>
+                                <span>Attach File</span>
+                            </button>
+                            <button class="tool-btn" id="toolVoice" title="Voice message">
+                                <i class="fas fa-microphone"></i>
+                                <span>Voice Message</span>
+                            </button>
+                            <button class="tool-btn" id="toolBrowse" title="Browse content">
+                                <i class="fas fa-search"></i>
+                                <span>Browse Content</span>
+                            </button>
+                            <button class="tool-btn" id="toolEmoji" title="Add emoji">
+                                <i class="fas fa-smile"></i>
+                                <span>Add Emoji</span>
+                            </button>
+
+                            <!-- AI Capabilities -->
+                            <button class="tool-btn" id="toolMultilingual" title="Multilingual support">
+                                <i class="fas fa-globe"></i>
+                                <span>Multilingual</span>
+                            </button>
+                            <button class="tool-btn" id="toolAISearch" title="Conversational AI search">
+                                <i class="fas fa-brain"></i>
+                                <span>AI Search</span>
+                            </button>
+                            <button class="tool-btn" id="toolCitedAnswers" title="Sourced and cited answers">
+                                <i class="fas fa-quote-right"></i>
+                                <span>Cited Answers</span>
+                            </button>
+                            <button class="tool-btn" id="toolRealtime" title="Real-time information">
+                                <i class="fas fa-clock"></i>
+                                <span>Real-time Info</span>
+                            </button>
+
+                            <!-- Modes & Focus -->
+                            <button class="tool-btn" id="toolFocusModes" title="Multiple focus modes">
+                                <i class="fas fa-crosshairs"></i>
+                                <span>Focus Modes</span>
+                            </button>
+                            <button class="tool-btn" id="toolDiscover" title="Discover field">
+                                <i class="fas fa-compass"></i>
+                                <span>Discover</span>
+                            </button>
+                            <button class="tool-btn" id="toolCopilot" title="Unlimited Copilot usage">
+                                <i class="fas fa-robot"></i>
+                                <span>Copilot</span>
+                            </button>
+                            <button class="tool-btn" id="toolAIModes" title="Choice of AI modes">
+                                <i class="fas fa-cogs"></i>
+                                <span>AI Modes</span>
+                            </button>
+
+                            <!-- File & Upload -->
+                            <button class="tool-btn" id="toolUnlimitedUpload" title="Unlimited file upload">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <span>Unlimited Upload</span>
+                            </button>
+                            <button class="tool-btn" id="toolImage" title="Generate image">
+                                <i class="fas fa-image"></i>
+                                <span>Generate Image</span>
+                            </button>
+                            <button class="tool-btn" id="toolVideo" title="Video processing and generation">
+                                <i class="fas fa-video"></i>
+                                <span>Video Tools</span>
+                            </button>
+
+                            <!-- Personality & Modes -->
+                            <button class="tool-btn" id="toolPersonality" title="Personality with rebellious streak">
+                                <i class="fas fa-mask"></i>
+                                <span>Personality</span>
+                            </button>
+                            <button class="tool-btn" id="toolFunMode" title="Fun mode">
+                                <i class="fas fa-laugh-beam"></i>
+                                <span>Fun Mode</span>
+                            </button>
+                            <button class="tool-btn" id="toolRegularMode" title="Regular mode">
+                                <i class="fas fa-user-circle"></i>
+                                <span>Regular Mode</span>
+                            </button>
+
+                            <!-- Advanced Features -->
+                            <button class="tool-btn" id="toolReasoning" title="Powerful reasoning and coding">
+                                <i class="fas fa-lightbulb"></i>
+                                <span>Advanced Reasoning</span>
+                            </button>
+                            <button class="tool-btn" id="toolMultimodal" title="Multi-modality support">
+                                <i class="fas fa-layer-group"></i>
+                                <span>Multi-modal</span>
+                            </button>
+                            <button class="tool-btn" id="toolImageUnderstanding" title="Image understanding">
+                                <i class="fas fa-eye"></i>
+                                <span>Image Understanding</span>
+                            </button>
+                            <button class="tool-btn" id="toolVoiceInteraction" title="Voice interaction">
+                                <i class="fas fa-volume-up"></i>
+                                <span>Voice Interaction</span>
+                            </button>
+
+                            <!-- Tools & Integrations -->
+                            <button class="tool-btn" id="toolCode" title="Execute code">
+                                <i class="fas fa-code"></i>
+                                <span>Execute Code</span>
+                            </button>
+                            <button class="tool-btn" id="toolTranslate" title="Translate text">
+                                <i class="fas fa-language"></i>
+                                <span>Translate</span>
+                            </button>
+                            <button class="tool-btn" id="toolCalc" title="Calculator">
+                                <i class="fas fa-calculator"></i>
+                                <span>Calculator</span>
+                            </button>
+                            <button class="tool-btn" id="toolWeather" title="Weather info">
+                                <i class="fas fa-cloud-sun"></i>
+                                <span>Weather</span>
+                            </button>
+                            <button class="tool-btn" id="toolNews" title="Latest news">
+                                <i class="fas fa-newspaper"></i>
+                                <span>News</span>
+                            </button>
+                            <button class="tool-btn" id="toolGraph" title="Microsoft Graph API">
+                                <i class="fas fa-cloud"></i>
+                                <span>Graph API</span>
+                            </button>
+                            <button class="tool-btn" id="toolGoogleWorkspace" title="Boost for Google Workspace">
+                                <i class="fab fa-google"></i>
+                                <span>Google Workspace</span>
+                            </button>
+
+                            <!-- Advanced Tools -->
+                            <button class="tool-btn" id="toolAdvancedTools" title="Advanced tools & capabilities">
+                                <i class="fas fa-tools"></i>
+                                <span>Advanced Tools</span>
+                            </button>
+
+                            <!-- New Tools -->
+                            <button class="tool-btn" id="toolCodeWriting" title="Code writing & debugging">
+                                <i class="fas fa-code-branch"></i>
+                                <span>Code Writing</span>
+                            </button>
+                            <button class="tool-btn" id="toolCustomization" title="Customization via prompting">
+                                <i class="fas fa-sliders-h"></i>
+                                <span>Customization</span>
+                            </button>
+                            <button class="tool-btn" id="toolLargeContext" title="Large context window">
+                                <i class="fas fa-expand"></i>
+                                <span>Large Context</span>
+                            </button>
+                            <button class="tool-btn" id="toolMedicalResearch" title="Advanced medical research">
+                                <i class="fas fa-stethoscope"></i>
+                                <span>Medical Research</span>
+                            </button>
+                            <button class="tool-btn" id="toolEducationalResearch" title="Advanced educational research">
+                                <i class="fas fa-graduation-cap"></i>
+                                <span>Educational Research</span>
+                            </button>
+                            <button class="tool-btn" id="toolArtGenerators" title="Image / Art generators">
+                                <i class="fas fa-palette"></i>
+                                <span>Art Generators</span>
+                            </button>
+                            <button class="tool-btn" id="toolPowerPoint" title="PowerPoint tools">
+                                <i class="fas fa-file-powerpoint"></i>
+                                <span>PowerPoint</span>
+                            </button>
+                            <button class="tool-btn" id="toolPowerBI" title="Power BI data analysis">
+                                <i class="fas fa-chart-bar"></i>
+                                <span>Power BI</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Image Generation Tool -->
+                    <div class="image-gen-area" id="imageGenArea" style="display: none;">
+                        <div class="tool-header">
+                            <h3>Generate Image</h3>
+                            <button class="close-tool" id="closeImageGen">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="image-gen-content">
+                            <div class="image-gen-input">
+                                <input type="text" id="imagePrompt" placeholder="Describe the image you want to generate..." class="image-prompt-input">
+                                <select id="imageStyle" class="image-style-select">
+                                    <option value="realistic">Realistic</option>
+                                    <option value="artistic">Artistic</option>
+                                    <option value="cartoon">Cartoon</option>
+                                    <option value="abstract">Abstract</option>
+                                    <option value="photography">Photography</option>
+                                </select>
+                                <button id="generateImageBtn" class="generate-image-btn">
+                                    <i class="fas fa-magic"></i> Generate
+                                </button>
+                            </div>
+                            <div class="image-preview" id="imagePreview" style="display: none;">
+                                <div class="preview-loading" id="imageLoading">
+                                    <div class="loading-spinner"></div>
+                                    <span>Generating image...</span>
+                                </div>
+                                <img id="generatedImage" src="" alt="Generated Image" style="display: none;">
+                                <div class="image-actions">
+                                    <button id="downloadImage" class="image-action-btn">
+                                        <i class="fas fa-download"></i> Download
+                                    </button>
+                                    <button id="regenerateImage" class="image-action-btn">
+                                        <i class="fas fa-redo"></i> Regenerate
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Code Execution Tool -->
+                    <div class="code-exec-area" id="codeExecArea" style="display: none;">
+                        <div class="tool-header">
+                            <h3>Execute Code</h3>
+                            <button class="close-tool" id="closeCodeExec">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="code-exec-content">
+                            <div class="code-input-section">
+                                <div class="code-language-selector">
+                                    <select id="codeLanguage" class="language-select">
+                                        <option value="javascript">JavaScript</option>
+                                        <option value="python">Python</option>
+                                        <option value="java">Java</option>
+                                        <option value="cpp">C++</option>
+                                        <option value="csharp">C#</option>
+                                        <option value="php">PHP</option>
+                                        <option value="ruby">Ruby</option>
+                                        <option value="go">Go</option>
+                                    </select>
+                                </div>
+                                <textarea id="codeInput" placeholder="Enter your code here..." class="code-textarea"></textarea>
+                                <div class="code-actions">
+                                    <button id="runCodeBtn" class="run-code-btn">
+                                        <i class="fas fa-play"></i> Run Code
+                                    </button>
+                                    <button id="clearCodeBtn" class="clear-code-btn">
+                                        <i class="fas fa-trash"></i> Clear
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="code-output-section">
+                                <div class="output-header">
+                                    <span>Output</span>
+                                    <button id="clearOutputBtn" class="clear-output-btn">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                                <pre id="codeOutput" class="code-output"></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Translation Tool -->
+                    <div class="translate-area" id="translateArea" style="display: none;">
+                        <div class="tool-header">
+                            <h3>Translate Text</h3>
+                            <button class="close-tool" id="closeTranslate">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="translate-content">
+                            <div class="translate-input">
+                                <textarea id="translateInput" placeholder="Enter text to translate..." class="translate-textarea"></textarea>
+                                <div class="language-selectors">
+                                    <select id="sourceLanguage" class="language-select">
+                                        <option value="auto">Auto Detect</option>
+                                        <option value="en">English</option>
+                                        <option value="es">Spanish</option>
+                                        <option value="fr">French</option>
+                                        <option value="de">German</option>
+                                        <option value="it">Italian</option>
+                                        <option value="pt">Portuguese</option>
+                                        <option value="ru">Russian</option>
+                                        <option value="ja">Japanese</option>
+                                        <option value="ko">Korean</option>
+                                        <option value="zh">Chinese</option>
+                                        <option value="ar">Arabic</option>
+                                        <option value="hi">Hindi</option>
+                                    </select>
+                                    <button id="swapLanguages" class="swap-btn">
+                                        <i class="fas fa-exchange-alt"></i>
+                                    </button>
+                                    <select id="targetLanguage" class="language-select">
+                                        <option value="en">English</option>
+                                        <option value="es">Spanish</option>
+                                        <option value="fr">French</option>
+                                        <option value="de">German</option>
+                                        <option value="it">Italian</option>
+                                        <option value="pt">Portuguese</option>
+                                        <option value="ru">Russian</option>
+                                        <option value="ja">Japanese</option>
+                                        <option value="ko">Korean</option>
+                                        <option value="zh">Chinese</option>
+                                        <option value="ar">Arabic</option>
+                                        <option value="hi">Hindi</option>
+                                    </select>
+                                </div>
+                                <button id="translateBtn" class="translate-btn">
+                                    <i class="fas fa-language"></i> Translate
+                                </button>
+                            </div>
+                            <div class="translate-output">
+                                <div class="output-header">
+                                    <span>Translation</span>
+                                    <button id="copyTranslation" class="copy-btn">
+                                        <i class="fas fa-copy"></i>
+                                    </button>
+                                </div>
+                                <div id="translateOutput" class="translate-result"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Calculator Tool -->
+                    <div class="calc-area" id="calcArea" style="display: none;">
+                        <div class="tool-header">
+                            <h3>Calculator</h3>
+                            <button class="close-tool" id="closeCalc">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="calc-content">
+                            <div class="calc-display">
+                                <input type="text" id="calcInput" class="calc-input" readonly>
+                            </div>
+                            <div class="calc-buttons">
+                                <button class="calc-btn clear" data-value="C">C</button>
+                                <button class="calc-btn clear" data-value="CE">CE</button>
+                                <button class="calc-btn operator" data-value="%">%</button>
+                                <button class="calc-btn operator" data-value="/">÷</button>
+
+                                <button class="calc-btn number" data-value="7">7</button>
+                                <button class="calc-btn number" data-value="8">8</button>
+                                <button class="calc-btn number" data-value="9">9</button>
+                                <button class="calc-btn operator" data-value="*">×</button>
+
+                                <button class="calc-btn number" data-value="4">4</button>
+                                <button class="calc-btn number" data-value="5">5</button>
+                                <button class="calc-btn number" data-value="6">6</button>
+                                <button class="calc-btn operator" data-value="-">-</button>
+
+                                <button class="calc-btn number" data-value="1">1</button>
+                                <button class="calc-btn number" data-value="2">2</button>
+                                <button class="calc-btn number" data-value="3">3</button>
+                                <button class="calc-btn operator" data-value="+">+</button>
+
+                                <button class="calc-btn number zero" data-value="0">0</button>
+                                <button class="calc-btn decimal" data-value=".">.</button>
+                                <button class="calc-btn equals" data-value="=">=</button>
+                            </div>
+                            <div class="calc-functions">
+                                <button class="calc-btn function" data-value="sin">sin</button>
+                                <button class="calc-btn function" data-value="cos">cos</button>
+                                <button class="calc-btn function" data-value="tan">tan</button>
+                                <button class="calc-btn function" data-value="log">log</button>
+                                <button class="calc-btn function" data-value="ln">ln</button>
+                                <button class="calc-btn function" data-value="sqrt">√</button>
+                                <button class="calc-btn function" data-value="^">x^y</button>
+                                <button class="calc-btn function" data-value="pi">π</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Weather Tool -->
+                    <div class="weather-area" id="weatherArea" style="display: none;">
+                        <div class="tool-header">
+                            <h3>Weather Information</h3>
+                            <button class="close-tool" id="closeWeather">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="weather-content">
+                            <div class="weather-input">
+                                <input type="text" id="weatherLocation" placeholder="Enter city name..." class="weather-input-field">
+                                <button id="getWeatherBtn" class="get-weather-btn">
+                                    <i class="fas fa-search"></i> Get Weather
+                                </button>
+                                <button id="currentLocationBtn" class="current-location-btn">
+                                    <i class="fas fa-map-marker-alt"></i> Current Location
+                                </button>
+                            </div>
+                            <div class="weather-display" id="weatherDisplay" style="display: none;">
+                                <div class="weather-loading" id="weatherLoading">
+                                    <div class="loading-spinner"></div>
+                                    <span>Fetching weather data...</span>
+                                </div>
+                                <div class="weather-info" id="weatherInfo" style="display: none;">
+                                    <div class="weather-main">
+                                        <div class="weather-icon" id="weatherIcon"></div>
+                                        <div class="weather-temp" id="weatherTemp"></div>
+                                        <div class="weather-desc" id="weatherDesc"></div>
+                                    </div>
+                                    <div class="weather-details">
+                                        <div class="weather-detail">
+                                            <span class="detail-label">Humidity:</span>
+                                            <span class="detail-value" id="weatherHumidity"></span>
+                                        </div>
+                                        <div class="weather-detail">
+                                            <span class="detail-label">Wind Speed:</span>
+                                            <span class="detail-value" id="weatherWind"></span>
+                                        </div>
+                                        <div class="weather-detail">
+                                            <span class="detail-label">Pressure:</span>
+                                            <span class="detail-value" id="weatherPressure"></span>
+                                        </div>
+                                        <div class="weather-detail">
+                                            <span class="detail-label">Visibility:</span>
+                                            <span class="detail-value" id="weatherVisibility"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- News Tool -->
+                    <div class="news-area" id="newsArea" style="display: none;">
+                        <div class="tool-header">
+                            <h3>Latest News</h3>
+                            <button class="close-tool" id="closeNews">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="news-content">
+                            <div class="news-categories">
+                                <button class="news-category-btn active" data-category="general">General</button>
+                                <button class="news-category-btn" data-category="business">Business</button>
+                                <button class="news-category-btn" data-category="technology">Technology</button>
+                                <button class="news-category-btn" data-category="sports">Sports</button>
+                                <button class="news-category-btn" data-category="entertainment">Entertainment</button>
+                                <button class="news-category-btn" data-category="health">Health</button>
+                                <button class="news-category-btn" data-category="science">Science</button>
+                            </div>
+                            <div class="news-feed" id="newsFeed">
+                                <div class="news-loading" id="newsLoading">
+                                    <div class="loading-spinner"></div>
+                                    <span>Loading news...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Microsoft Graph API Tool -->
+                    <div class="graph-area" id="graphArea" style="display: none;">
+                        <div class="tool-header">
+                            <h3>Microsoft Graph API</h3>
+                            <button class="close-tool" id="closeGraph">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="graph-content">
+                            <div class="graph-auth-section" id="graphAuthSection">
+                                <div class="auth-status" id="authStatus">
+                                    <i class="fas fa-cloud"></i>
+                                    <span>Not Connected</span>
+                                </div>
+                                <button id="connectGraphBtn" class="connect-graph-btn">
+                                    <i class="fas fa-link"></i> Connect to Microsoft 365
+                                </button>
+                            </div>
+                            <div class="graph-services" id="graphServices" style="display: none;">
+                                <div class="service-tabs">
+                                    <button class="service-tab active" data-service="excel">
+                                        <i class="fas fa-file-excel"></i> Excel
+                                    </button>
+                                    <button class="service-tab" data-service="word">
+                                        <i class="fas fa-file-word"></i> Word
+                                    </button>
+                                    <button class="service-tab" data-service="onedrive">
+                                        <i class="fas fa-cloud"></i> OneDrive
+                                    </button>
+                                    <button class="service-tab" data-service="outlook">
+                                        <i class="fas fa-envelope"></i> Outlook
+                                    </button>
+                                </div>
+                                <div class="service-content" id="serviceContent">
+                                    <!-- Excel Service -->
+                                    <div class="service-panel active" data-service="excel">
+                                        <div class="excel-controls">
+                                            <input type="text" id="excelFilePath" placeholder="Enter Excel file path (e.g., Documents/test.xlsx)" class="excel-input">
+                                            <button id="loadExcelBtn" class="service-btn">
+                                                <i class="fas fa-download"></i> Load Excel
+                                            </button>
+                                        </div>
+                                        <div class="excel-data" id="excelData" style="display: none;">
+                                            <div class="worksheet-selector">
+                                                <select id="worksheetSelect" class="worksheet-select"></select>
+                                            </div>
+                                            <div class="excel-table-container">
+                                                <table id="excelTable" class="excel-table"></table>
+                                            </div>
+                                            <div class="excel-actions">
+                                                <button id="updateCellBtn" class="service-btn">
+                                                    <i class="fas fa-edit"></i> Update Cell
+                                                </button>
+                                                <button id="addFormulaBtn" class="service-btn">
+                                                    <i class="fas fa-calculator"></i> Add Formula
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Word Service -->
+                                    <div class="service-panel" data-service="word">
+                                        <div class="word-controls">
+                                            <input type="text" id="wordFilePath" placeholder="Enter Word file path (e.g., Documents/test.docx)" class="word-input">
+                                            <button id="loadWordBtn" class="service-btn">
+                                                <i class="fas fa-download"></i> Load Document
+                                            </button>
+                                        </div>
+                                        <div class="word-content" id="wordContent" style="display: none;">
+                                            <textarea id="wordEditor" class="word-editor" placeholder="Document content will appear here..."></textarea>
+                                            <div class="word-actions">
+                                                <button id="saveWordBtn" class="service-btn">
+                                                    <i class="fas fa-save"></i> Save Changes
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- OneDrive Service -->
+                                    <div class="service-panel" data-service="onedrive">
+                                        <div class="onedrive-controls">
+                                            <button id="listFilesBtn" class="service-btn">
+                                                <i class="fas fa-list"></i> List Files
+                                            </button>
+                                            <input type="file" id="uploadFileInput" class="file-input" style="display: none;">
+                                            <button id="uploadFileBtn" class="service-btn">
+                                                <i class="fas fa-upload"></i> Upload File
+                                            </button>
+                                        </div>
+                                        <div class="onedrive-files" id="onedriveFiles" style="display: none;">
+                                            <div class="files-list" id="filesList"></div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Outlook Service -->
+                                    <div class="service-panel" data-service="outlook">
+                                        <div class="outlook-controls">
+                                            <button id="readEmailsBtn" class="service-btn">
+                                                <i class="fas fa-inbox"></i> Read Emails
+                                            </button>
+                                            <button id="composeEmailBtn" class="service-btn">
+                                                <i class="fas fa-edit"></i> Compose Email
+                                            </button>
+                                        </div>
+                                        <div class="outlook-content" id="outlookContent" style="display: none;">
+                                            <div class="emails-list" id="emailsList"></div>
+                                            <div class="compose-form" id="composeForm" style="display: none;">
+                                                <input type="email" id="emailTo" placeholder="To:" class="email-input">
+                                                <input type="text" id="emailSubject" placeholder="Subject:" class="email-input">
+                                                <textarea id="emailBody" placeholder="Message:" class="email-textarea"></textarea>
+                                                <button id="sendEmailBtn" class="service-btn">
+                                                    <i class="fas fa-paper-plane"></i> Send Email
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Video Tools Area -->
+                    <div class="video-tools-area" id="videoToolsArea" style="display: none;">
+                        <div class="tool-header">
+                            <h3>Video Tools</h3>
+                            <button class="close-tool" id="closeVideoTools">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="video-tools-content">
+                            <div class="video-tools-grid">
+                                <button class="video-tool-btn" id="videoToAudio" title="Convert video to audio">
+                                    <i class="fas fa-volume-up"></i>
+                                    <span>Video to Audio</span>
+                                </button>
+                                <button class="video-tool-btn" id="videoToText" title="Extract text from video">
+                                    <i class="fas fa-file-alt"></i>
+                                    <span>Video to Text</span>
+                                </button>
+                                <button class="video-tool-btn" id="videoToImage" title="Extract images from video">
+                                    <i class="fas fa-image"></i>
+                                    <span>Video to Image</span>
+                                </button>
+                                <button class="video-tool-btn" id="videoToGif" title="Convert video to GIF">
+                                    <i class="fas fa-film"></i>
+                                    <span>Video to GIF</span>
+                                </button>
+                                <button class="video-tool-btn" id="videoToSubtitles" title="Generate subtitles for video">
+                                    <i class="fas fa-closed-captioning"></i>
+                                    <span>Video to Subtitles</span>
+                                </button>
+                                <button class="video-tool-btn" id="videoTo3D" title="Convert video to 3D">
+                                    <i class="fas fa-cube"></i>
+                                    <span>Video to 3D / Animation</span>
+                                </button>
+                                <button class="video-tool-btn" id="videoToScript" title="Extract script/summary from video">
+                                    <i class="fas fa-scroll"></i>
+                                    <span>Video to Script / Summary</span>
+                                </button>
+                                <button class="video-tool-btn" id="videoToVideo" title="Video style/quality conversion">
+                                    <i class="fas fa-video"></i>
+                                    <span>Video to Video (Style / Quality)</span>
+                                </button>
+                                <button class="video-tool-btn" id="videoToAudioRemix" title="Remix video audio">
+                                    <i class="fas fa-music"></i>
+                                    <span>Video to Audio Remix</span>
+                                </button>
+                                <button class="video-tool-btn" id="videoToCode" title="Generate code from video">
+                                    <i class="fas fa-code"></i>
+                                    <span>Video to Code</span>
+                                </button>
+                                <button class="video-tool-btn" id="textToVideo" title="Generate video from text">
+                                    <i class="fas fa-edit"></i>
+                                    <span>Text to Video</span>
+                                </button>
+                                <button class="video-tool-btn" id="imageToVideo" title="Generate video from image">
+                                    <i class="fas fa-images"></i>
+                                    <span>Image to Video</span>
+                                </button>
+                                <button class="video-tool-btn" id="audioToVideo" title="Generate video from audio">
+                                    <i class="fas fa-wave-square"></i>
+                                    <span>Audio to Video</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Browse Content Area (shown when browse tool is selected) -->
+                    <div class="browse-content-area" id="browseContentArea" style="display: none;">
+                        <div class="browse-input-container">
+                            <input type="text" id="browseQueryInput" placeholder="Enter search query..." class="browse-query-input">
+                            <button id="submitBrowseQuery" class="submit-browse-btn">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                        <div class="browse-results" id="browseResults" style="display: none;">
+                            <div class="results-header">
+                                <span>Search Results</span>
+                                <button class="close-browse-results" id="closeBrowseResults">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                            <div class="results-list" id="resultsList"></div>
+                        </div>
+                    </div>
+
+                    <!-- Input Footer -->
+                    <div class="input-footer">
+                        <div class="footer-actions">
+                            <div class="theme-toggle">
+                                <button class="theme-btn" id="themeToggle" title="Toggle theme">
+                                    <i class="fas fa-moon"></i>
+                                </button>
+                            </div>
+                            <span class="disclaimer">NavaBharat AI can make mistakes. Check important info.</span>
+                             
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="svcbot.js"></script>
+    <script src="copilot.py"></script>
+</body>
+
+</html>

@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NavaBharat AI - Advanced Multimedia Assistant</title>
+    <link rel="stylesheet" href="svcbot.css">
+    <link rel="stylesheet" href="multimedia-styles.css">
+    <link rel="stylesheet" href="responsive-fixes.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/2aef71a30e.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="logo-section">
+                <div class="logo">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiBmaWxsPSIjRkY2NzMzIi8+CjxyZWN0IHk9IjEwLjY2NjciIHdpZHRoPSIzMiIgaGVpZ2h0PSIxMC42NjY3IiBmaWxsPSJ3aGl0ZSIvPgo8cmVjdCB5PSIyMS4zMzMzIiB3aWR0aD0iMzIiIGhlaWdodD0iMTAuNjY2NyIgZmlsbD0iIzAwNjY0MSIvPgo8Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSI1IiBmaWxsPSJibHVlIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjEiLz4KPGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iMy41IiBmaWxsPSJibHVlIi8+CjxnIHN0cm9rZT0iYmx1ZSIgc3Ryb2tlLXdpZHRoPSIwLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CiAgPGxpbmUgeDE9IjE2IiB5MT0iMTIiIHgyPSIxNiIgeTI9IjIwIi8+CiAgPGxpbmUgeDE9IjEyIiB5MT0iMTYiIHgyPSIyMCIgeTI9IjE2Ii8+CiAgPGxpbmUgeDE9IjEzLjg1NjQiIHkxPSIxMy44NTY0IiB4Mj0iMTguMTQzNiIgeTI9IjE4LjE0MzYiLz4KICA8bGluZSB4MT0iMTguMTQzNiIgeTE9IjEzLjg1NjQiIHgyPSIxMy44NTY0IiB5Mj0iMTguMTQzNiIvPgo8L2c+Cjwvc3ZnPgo=" alt="Indian Flag" style="width: 24px; height: 24px;">
+                </div>
+                <h1 class="app-title">NavaBharat AI</h1>
+            </div>
+            <div class="header-actions">
+                <button class="new-chat-btn" id="newChatBtn">
+                    <i class="fas fa-plus"></i>
+                    <span>New Chat</span>
+                </button>
+                <button class="multimedia-btn" id="multimediaBtn" title="Advanced AI Features">
+                    <i class="fas fa-brain"></i>
+                    <span>AI Analysis</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>Chat History</h2>
+                <button class="close-sidebar" id="closeSidebar">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="sidebar-content">
+                <div class="chat-list" id="chatList">
+                    <!-- Chat history will be populated here -->
+                </div>
+                <div class="sidebar-footer">
+                    <div class="user-profile">
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="user-info">
+                            <span class="user-name">Nitish Tammineni</span>
+                            <span class="user-status">Free</span>
+                        </div>
+                        <button class="upgrade-btn">
+                            <i class="fas fa-crown"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar-actions">
+                        <button class="clear-history-btn" id="clearHistoryBtn" title="Clear all chat history">
+                            <i class="fas fa-trash-alt"></i>
+                            <span>Clear History</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Chat Container -->
+        <div class="chat-container">
+            <!-- Welcome Section (shown when no messages) -->
+            <div class="welcome-section" id="welcomeSection">
+                <div class="welcome-content">
+                    <div class="welcome-icon">
+                        <i class="fas fa-comment-dots"></i>
+                    </div>
+                    <h2>How can I help you today?</h2>
+                    <div class="suggestions">
+                        <button class="suggestion-btn">Write an email</button>
+                        <button class="suggestion-btn">Explain quantum physics</button>
+                        <button class="suggestion-btn">Create a recipe</button>
+                        <button class="suggestion-btn">Plan a trip</button>
+                        <button class="suggestion-btn multimedia-suggestion">
+                            <i class="fas fa-image"></i>
+                            Analyze an image
+                        </button>
+                        <button class="suggestion-btn multimedia-suggestion">
+                            <i class="fas fa-file-pdf"></i>
+                            Process a document
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Messages -->
+            <div class="chat-messages" id="mainChatBox">
+                <!-- Messages will be inserted here -->
+            </div>
+
+            <!-- Typing Indicator -->
+            <div class="typing-indicator" id="typingIndicator">
+                <div class="typing-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+
+            <!-- Input Section -->
+            <div class="input-section">
+                <div class="input-container">
+                    <!-- Message Input -->
+                    <div class="input-wrapper">
+                        <div class="input-actions">
+                            <button class="action-btn" id="fileBtn" title="Attach file">
+                                <i class="fas fa-paperclip"></i>
+                            </button>
+                            <button class="action-btn" id="voiceBtn" title="Voice message">
+                                <i class="fas fa-microphone"></i>
+                            </button>
+                            <button class="action-btn" id="emojiBtn" title="Add emoji">
+                                <i class="fas fa-smile"></i>
+                            </button>
+                            <button class="action-btn" id="imageAnalysisBtn" title="AI Image Analysis">
+                                <i class="fas fa-magic"></i>
+                            </button>
+                        </div>
+                        <textarea
+                            id="messageInput"
+                            class="message-input"
+                            placeholder="Message NavaBharat AI or upload files..."
+                            rows="1"
+                        ></textarea>
+                        <button id="sendButton" class="send-button">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+
+                    <!-- File Upload Area (shown when file button is clicked) -->
+                    <div class="file-upload-area" id="fileUploadArea" style="display: none;">
+                        <div class="upload-zone" id="uploadZone">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Drop files here or click to upload</p>
+                            <span class="upload-hint">Supports: Images, Documents, Videos (Max 10MB)</span>
+                        </div>
+                        <div class="file-preview" id="filePreview" style="display: none;">
+                            <div class="preview-header">
+                                <span class="file-name" id="previewFileName"></span>
+                                <button class="remove-file" id="removeFile">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                                <button class="advanced-preview-btn" id="advancedPreviewBtn">
+                                    <i class="fas fa-magic"></i>
+                                    Advanced AI Analysis
+                                </button>
+                            </div>
+                            <div class="preview-content" id="previewContent"></div>
+                        </div>
+                    </div>
+
+                    <!-- Input Footer -->
+                    <div class="input-footer">
+                        <div class="footer-actions">
+                            <div class="theme-toggle">
+                                <button class="theme-btn" id="themeToggle" title="Toggle theme">
+                                    <i class="fas fa-moon"></i>
+                                </button>
+                            </div>
+                            <span class="disclaimer">NavaBharat AI can make mistakes. Check important info.</span>
+                            <div class="message-counter">
+                                <span id="messageCount">0</span> messages
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Advanced File Preview Modal -->
+    <div class="advanced-file-preview" id="advancedFilePreview" style="display: none;">
+        <div class="preview-modal">
+            <div class="preview-header">
+                <h3 id="previewTitle">Advanced AI Analysis</h3>
+                <button class="close-preview" id="closeAdvancedPreview">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="preview-body">
+                <div class="preview-sidebar">
+                    <div class="file-info-panel">
+                        <h4>File Information</h4>
+                        <div id="fileInfoContent"></div>
+                    </div>
+                    <div class="analysis-options">
+                        <h4>Analysis Options</h4>
+                        <div class="option-group">
+                            <label class="option-item">
+                                <input type="checkbox" id="deepAnalysis" checked>
+                                <span>Deep Analysis</span>
+                            </label>
+                            <label class="option-item">
+                                <input type="checkbox" id="objectDetection">
+                                <span>Object Detection</span>
+                            </label>
+                            <label class="option-item">
+                                <input type="checkbox" id="textExtraction" checked>
+                                <span>Text Extraction</span>
+                            </label>
+                            <label class="option-item">
+                                <input type="checkbox" id="colorAnalysis">
+                                <span>Color Analysis</span>
+                            </label>
+                        </div>
+                        <button class="analyze-btn" id="startAnalysis">
+                            <i class="fas fa-brain"></i>
+                            Analyze with AI
+                        </button>
+                    </div>
+                </div>
+                <div class="preview-main">
+                    <div class="preview-content" id="previewContentArea"></div>
+                    <div class="analysis-results" id="analysisResults" style="display: none;">
+                        <h4>Analysis Results</h4>
+                        <div id="analysisContent"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Analysis Progress Modal -->
+    <div class="analysis-modal" id="analysisModal" style="display: none;">
+        <div class="modal-header">
+            <h3>AI Analysis in Progress</h3>
+            <div class="progress-indicator">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="analysisProgress"></div>
+                </div>
+                <span class="progress-text" id="progressText">Initializing...</span>
+            </div>
+        </div>
+        <div class="modal-body">
+            <div class="analysis-steps" id="analysisSteps">
+                <div class="step" data-step="1">
+                    <div class="step-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <div class="step-content">
+                        <h4>Reading File</h4>
+                        <p>Analyzing file structure and content</p>
+                    </div>
+                    <div class="step-status" id="step1Status">
+                        <i class="fas fa-spinner fa-spin"></i>
+                    </div>
+                </div>
+                <div class="step" data-step="2">
+                    <div class="step-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div class="step-content">
+                        <h4>AI Processing</h4>
+                        <p>Running advanced analysis algorithms</p>
+                    </div>
+                    <div class="step-status" id="step2Status">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                </div>
+                <div class="step" data-step="3">
+                    <div class="step-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <div class="step-content">
+                        <h4>Generating Results</h4>
+                        <p>Compiling analysis findings</p>
+                    </div>
+                    <div class="step-status" id="step3Status">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="cancel-btn" id="cancelAnalysis">
+                <i class="fas fa-times"></i>
+                Cancel
+            </button>
+        </div>
+    </div>
+
+    <!-- Progress Overlay -->
+    <div class="progress-overlay" id="progressOverlay" style="display: none;">
+        <div class="progress-container">
+            <div class="progress-spinner">
+                <i class="fas fa-spinner fa-spin"></i>
+            </div>
+            <div class="progress-message" id="progressMessage">
+                Processing file...
+            </div>
+        </div>
+    </div>
+
+    <script src="svcbot.js"></script>
+    <script src="multimedia-ai.js"></script>
+    <script src="multimedia-ui.js"></script>
+
+    <!-- Enhanced Initialization Script -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            console.log("🚀 NavaBharat AI - Advanced Multimedia Assistant Loading...");
+
+            // Initialize the main chat system
+            if (typeof ChatSystem !== 'undefined') {
+                window.chatSystem = new ChatSystem();
+
+                // Initialize multimedia AI features
+                if (typeof MultimediaUI !== 'undefined') {
+                    window.multimediaUI = new MultimediaUI(window.chatSystem);
+                    window.multimediaUI.integrateWithChat();
+                    console.log("✅ Multimedia AI features initialized");
+                }
+
+                console.log("✅ NavaBharat AI system ready!");
+            } else {
+                console.error("❌ ChatSystem not found!");
+            }
+
+            // Add multimedia button functionality
+            const multimediaBtn = document.getElementById('multimediaBtn');
+            if (multimediaBtn) {
+                multimediaBtn.addEventListener('click', () => {
+                    window.multimediaUI.showAnalysisModal();
+                });
+            }
+
+            // Add advanced preview button functionality
+            const advancedPreviewBtn = document.getElementById('advancedPreviewBtn');
+            if (advancedPreviewBtn) {
+                advancedPreviewBtn.addEventListener('click', () => {
+                    if (window.chatSystem.selectedFile) {
+                        window.multimediaUI.openAdvancedPreview(window.chatSystem.selectedFile);
+                    }
+                });
+            }
+
+            // Add image analysis button functionality
+            const imageAnalysisBtn = document.getElementById('imageAnalysisBtn');
+            if (imageAnalysisBtn) {
+                imageAnalysisBtn.addEventListener('click', () => {
+                    document.getElementById('fileBtn').click();
+                });
+            }
+
+            // Enhanced suggestion buttons
+            const multimediaSuggestions = document.querySelectorAll('.multimedia-suggestion');
+            multimediaSuggestions.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const text = btn.textContent.trim();
+                    document.getElementById('messageInput').value = text;
+                    document.getElementById('messageInput').focus();
+                });
+            });
+
+            console.log("🎯 NavaBharat AI - Ready for multimedia interactions!");
+        });
+    </script>
+</body>
+
+</html>
